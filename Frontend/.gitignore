@@ -1,0 +1,12 @@
+# Backend
+Backend/TinyUrl.Api/bin/
+Backend/TinyUrl.Api/obj/
+Backend/TinyUrl.Api/tinyurl.db
+Backend/TinyUrl.Api/Logs/
+
+# Frontend
+Frontend/node_modules/
+Frontend/dist/
+
+# VS Code
+.vscode/

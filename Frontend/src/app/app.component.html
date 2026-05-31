@@ -1,0 +1,62 @@
+<div class="container">
+  <h1>🔗 Tiny URL</h1>
+
+  <!-- Generate Section -->
+  <div class="card generate-box">
+    <h2>Shorten a URL</h2>
+    <div class="input-row">
+      <input
+        [(ngModel)]="originalUrl"
+        placeholder="Enter URL to shorten (e.g. https://google.com)"
+        class="url-input"
+      />
+      <label class="private-label">
+        <input type="checkbox" [(ngModel)]="isPrivate" />
+        Private
+      </label>
+      <button (click)="generate()" class="btn-generate">Generate</button>
+    </div>
+  </div>
+
+  <!-- Public URLs Section -->
+  <div class="card">
+    <h2>Public URLs</h2>
+
+    <!-- Search -->
+    <div class="search-row">
+      <input
+        [(ngModel)]="searchText"
+        placeholder="Search URLs..."
+        class="search-input"
+        (keyup.enter)="search()"
+      />
+      <button (click)="search()" class="btn-search">Search</button>
+    </div>
+
+    <!-- URL List -->
+    <div class="url-list">
+      <div *ngIf="urls.length === 0" class="empty">
+        No URLs found.
+      </div>
+
+      <div class="url-item" *ngFor="let url of urls">
+        <div class="url-details">
+          <a [href]="getShortUrl(url.shortCode)" target="_blank" class="short-url">
+            {{ getShortUrl(url.shortCode) }}
+          </a>
+          <span class="original-url">{{ url.originalUrl }}</span>
+        </div>
+        <div class="url-actions">
+          <span class="clicks-badge">{{ url.clicks }} clicks</span>
+          <button
+            (click)="copy(url.shortCode)"
+            class="btn-copy"
+            [class.copied]="copied === url.shortCode">
+            {{ copied === url.shortCode ? 'Copied!' : 'Copy' }}
+          </button>
+          <button (click)="delete(url.shortCode)" class="btn-delete">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

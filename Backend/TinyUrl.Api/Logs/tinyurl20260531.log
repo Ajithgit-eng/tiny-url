@@ -1,0 +1,67 @@
+2026-05-31 19:45:07.208 +05:30 [INF] Executed DbCommand (72ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*) FROM "sqlite_master" WHERE "type" = 'table' AND "rootpage" IS NOT NULL;
+2026-05-31 19:45:08.640 +05:30 [INF] TinyUrl API started successfully
+2026-05-31 19:45:09.906 +05:30 [INF] Now listening on: http://localhost:5046
+2026-05-31 19:45:09.923 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-31 19:45:09.965 +05:30 [INF] Hosting environment: Development
+2026-05-31 19:45:10.085 +05:30 [INF] Content root path: D:\Project\TinyUrl\Backend\TinyUrl.Api
+2026-05-31 19:47:10.729 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5046/api/public?search= - null null
+2026-05-31 19:47:11.530 +05:30 [INF] CORS policy execution successful.
+2026-05-31 19:47:11.602 +05:30 [INF] Executing endpoint 'HTTP: GET /api/public'
+2026-05-31 19:47:12.761 +05:30 [INF] Executed DbCommand (40ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "t"."Id", "t"."Clicks", "t"."CreatedAt", "t"."IsPrivate", "t"."OriginalUrl", "t"."ShortCode"
+FROM "TinyUrls" AS "t"
+WHERE NOT ("t"."IsPrivate")
+2026-05-31 19:47:12.966 +05:30 [INF] Executed endpoint 'HTTP: GET /api/public'
+2026-05-31 19:47:12.984 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5046/api/public?search= - 200 null application/json; charset=utf-8 2259.4605ms
+2026-05-31 19:47:39.493 +05:30 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5046/api/add - null null
+2026-05-31 19:47:39.519 +05:30 [INF] CORS policy execution successful.
+2026-05-31 19:47:39.536 +05:30 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5046/api/add - 204 null null 43.5641ms
+2026-05-31 19:47:39.571 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5046/api/add - application/json 59
+2026-05-31 19:47:39.619 +05:30 [INF] CORS policy execution successful.
+2026-05-31 19:47:39.633 +05:30 [INF] Executing endpoint 'HTTP: POST /api/add'
+2026-05-31 19:47:40.433 +05:30 [INF] Executed DbCommand (65ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = DateTime), @p2='?' (DbType = Boolean), @p3='?' (Size = 23), @p4='?' (Size = 6)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "TinyUrls" ("Clicks", "CreatedAt", "IsPrivate", "OriginalUrl", "ShortCode")
+VALUES (@p0, @p1, @p2, @p3, @p4)
+RETURNING "Id";
+2026-05-31 19:47:40.623 +05:30 [INF] Setting HTTP status code 200.
+2026-05-31 19:47:40.646 +05:30 [INF] Writing value of type 'TinyUrlEntry' as Json.
+2026-05-31 19:47:40.794 +05:30 [INF] Executed endpoint 'HTTP: POST /api/add'
+2026-05-31 19:47:40.886 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5046/api/add - 200 null application/json; charset=utf-8 1315.055ms
+2026-05-31 19:47:41.123 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5046/api/public?search= - null null
+2026-05-31 19:47:41.139 +05:30 [INF] CORS policy execution successful.
+2026-05-31 19:47:41.144 +05:30 [INF] Executing endpoint 'HTTP: GET /api/public'
+2026-05-31 19:47:41.183 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "t"."Id", "t"."Clicks", "t"."CreatedAt", "t"."IsPrivate", "t"."OriginalUrl", "t"."ShortCode"
+FROM "TinyUrls" AS "t"
+WHERE NOT ("t"."IsPrivate")
+2026-05-31 19:47:41.343 +05:30 [INF] Executed endpoint 'HTTP: GET /api/public'
+2026-05-31 19:47:41.351 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5046/api/public?search= - 200 null application/json; charset=utf-8 228.0912ms
+2026-05-31 19:48:11.561 +05:30 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5046/api/delete/VgpVf1 - null null
+2026-05-31 19:48:11.791 +05:30 [INF] CORS policy execution successful.
+2026-05-31 19:48:11.804 +05:30 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5046/api/delete/VgpVf1 - 204 null null 242.0906ms
+2026-05-31 19:48:11.846 +05:30 [INF] Request starting HTTP/1.1 DELETE http://localhost:5046/api/delete/VgpVf1 - null null
+2026-05-31 19:48:11.942 +05:30 [INF] CORS policy execution successful.
+2026-05-31 19:48:11.972 +05:30 [INF] Executing endpoint 'HTTP: DELETE /api/delete/{code}'
+2026-05-31 19:48:12.130 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__code_0='?' (Size = 6)], CommandType='"Text"', CommandTimeout='30']
+SELECT "t"."Id", "t"."Clicks", "t"."CreatedAt", "t"."IsPrivate", "t"."OriginalUrl", "t"."ShortCode"
+FROM "TinyUrls" AS "t"
+WHERE "t"."ShortCode" = @__code_0
+LIMIT 1
+2026-05-31 19:48:12.205 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@p0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+DELETE FROM "TinyUrls"
+WHERE "Id" = @p0
+RETURNING 1;
+2026-05-31 19:48:12.373 +05:30 [INF] Setting HTTP status code 200.
+2026-05-31 19:48:13.040 +05:30 [INF] Executed endpoint 'HTTP: DELETE /api/delete/{code}'
+2026-05-31 19:48:13.052 +05:30 [INF] Request finished HTTP/1.1 DELETE http://localhost:5046/api/delete/VgpVf1 - 200 0 null 1205.6069ms
+2026-05-31 19:48:13.603 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5046/api/public?search= - null null
+2026-05-31 19:48:13.674 +05:30 [INF] CORS policy execution successful.
+2026-05-31 19:48:13.679 +05:30 [INF] Executing endpoint 'HTTP: GET /api/public'
+2026-05-31 19:48:13.706 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "t"."Id", "t"."Clicks", "t"."CreatedAt", "t"."IsPrivate", "t"."OriginalUrl", "t"."ShortCode"
+FROM "TinyUrls" AS "t"
+WHERE NOT ("t"."IsPrivate")
+2026-05-31 19:48:13.745 +05:30 [INF] Executed endpoint 'HTTP: GET /api/public'
+2026-05-31 19:48:13.794 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5046/api/public?search= - 200 null application/json; charset=utf-8 191.5815ms
+2026-05-31 20:32:35.224 +05:30 [INF] Application is shutting down...
